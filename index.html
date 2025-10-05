@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The game</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .option{display:none}
+        .option.active{display:flex}
+    </style>
+</head>
+<body>
+    <h1 class="title">🔒 The extreme game</h1>
+    <p class="sub-text">Choose carefully — only one path leads to victory!</p>
+    <div class="container">
+        <div class="option active" id="firstpic">
+            <p class="sub-text">You stand at the entrance of a dark maze.</p>
+            <img src="https://nourhanjxx.github.io/game-html/maze.jpg" width="100%" class="img">
+            <div class="btns-cont">
+                <a href="#firstleftpic" class="btns">Go Left</a>
+                <a href="#rightleftpic" class="btns">Go Right</a>
+            </div>
+        </div>
+
+        <div class="option" id="firstleftpic">
+            <p class="sub-text">You take the left path and find a flickering torch on the wall.</p>
+            <img src="https://www.shutterstock.com/shutterstock/videos/1012842755/thumb/1.jpg?ip=x480" width="100%" class="img">
+            <div class="btns-cont">
+                <a href="#torchroom" class="btns">Pick up the torch</a>
+                <a href="#darkroom" class="btns">Keep walking in the dark</a>
+            </div>
+        </div>
+
+        <div class="option" id="rightleftpic">
+            <p class="sub-text">You turn right and stumble upon a locked wooden door.</p>
+            <img src="https://images.stockcake.com/public/c/a/8/ca8bbebf-1c53-4810-8cf4-34f9b3dc98f1_large/mysterious-jungle-door-stockcake.jpg" width="100%" class="img">
+            <div class="btns-cont">
+                <a href="#death" class="btns">Try to open it</a>
+                <a href="#fail" class="btns">Ignore and move on</a>
+            </div>
+        </div>
+
+        <div class="option" id="torchroom">
+            <p class="sub-text">The torch lights up a hidden passage leading deeper underground.</p>
+            <img src="https://i.pinimg.com/564x/6b/08/7c/6b087c8fd3900613d2457e8edce5ca0b.jpg" width="100%" class="img">
+            <div class="btns-cont">
+                <a href="#treasure" class="btns">Enter the passage</a>
+                <a href="#fail" class="btns">Stay in the room</a>
+            </div>
+        </div>
+
+        <div class="option" id="darkroom">
+            <p class="sub-text">The darkness grows heavier. You hear faint whispers echoing around you.</p>
+            <img src="https://nourhanjxx.github.io/game-html/dark.jpg" width="100%" class="img">
+            <div class="btns-cont">
+                <a href="#death" class="btns">Follow the whispers</a>
+                <a href="#fail" class="btns">Turn back</a>
+            </div>
+        </div>
+
+        <div class="option" id="treasure">
+            <p class="sub-text">🎉 Congratulations! You found the treasure and won!</p>
+            <img src="https://media.istockphoto.com/id/1007461704/photo/treasure-chest-filled-with-gold-coins.jpg?s=612x612&w=0&k=20&c=qu5aH_IfueBJ0BLZkhMSt0kDJJk4VMQhMSpqElI4Y3g=" width="100%" class="img">
+        </div>
+
+        <div class="option" id="death">
+            <p class="sub-text">☠️ You fell into a trap. Game over!</p>
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh8htn1A0xZK47bbJC7b-I5-QxJxm8Tbnkb60laRYUBOxePUqLH_bJ4cqNP97JLgLB1E9BZy7mTdyELU4TRk5Ph-11QCQd5gUquXs0orUSxzygtFEv8aRDXs5yFHB0e-u-J24ezpIH7_Xw/s1600/jungle01.png" width="100%" class="img">
+        </div>
+
+        <div class="option" id="fail">
+            <p class="sub-text">❌ You got lost in the maze. Game over!</p>
+            <img src="https://static.vecteezy.com/system/resources/previews/024/594/603/non_2x/person-silhouette-lost-in-digital-maze-labyrinth-in-cyberspace-generative-ai-photo.jpg" width="100%" class="img">
+        </div>
+    </div>
+
+    <script>
+        const options=document.querySelectorAll('.option')
+        const links=document.querySelectorAll('.btns')
+        links.forEach(l=>{
+            l.addEventListener('click',e=>{
+                e.preventDefault()
+                const id=l.getAttribute('href').substring(1)
+                options.forEach(o=>o.classList.remove('active'))
+                const t=document.getElementById(id)
+                if(t) t.classList.add('active')
+            })
+        })
+    </script>
+</body>
+</html>
